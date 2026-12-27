@@ -39,11 +39,17 @@ hook が例外を出しても、同じイベントの残りの hook は呼ばれ
 conf.gem gemdir: "/path/to/picoruby-debug-probe"
 ```
 
-`picoruby-machine` と `picoruby-picorubyvm` に依存します。ヒープの値は、`PICORB_ALLOC_ESTALLOC` で作った VM だけが返します。
+`picoruby-machine` と `picoruby-picorubyvm` に依存します。ヒープの値は、`PICORB_ALLOC_ESTALLOC` で作った VM だけが返します。ほかの VM では `nil` です。
 
 ## テスト
 
-picoruby の host VM と `picoruby-picotest` で `test/` を実行します。
+このrepoは[`pico`](https://github.com/minishibakobo/picoruby-selfhost)のprojectです。版は`pico.yml`と`pico.lock`にあります。
+
+```console
+picorake test   # または rake test
+```
+
+`test/`は、入れたPicoRubyのVMで走ります。ヒープと`Machine`の値は偽物を渡して確かめます。`PICORB_ALLOC_ESTALLOC`で作ったVMの実際の値は未確認です。
 
 ## ライセンス
 

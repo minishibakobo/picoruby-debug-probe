@@ -1,3 +1,5 @@
+require "debug_probe"
+
 class FakeVm
   def initialize(frees)
     @frees = frees
